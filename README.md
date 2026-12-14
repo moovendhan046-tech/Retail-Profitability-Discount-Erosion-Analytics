@@ -1,164 +1,41 @@
-Superstore Sales & Profit Analytics Dashboard — Project 2
+Retail Profitability & Discount Margin Erosion Analytics
 
-Level: Intermediate
-Tools Used: SQL • Power BI • Excel/CSV
-Domain: Retail Sales Analytics
+Tech Stack: SQL (Data Cleaning, Date Parsing, Conditional Aggregation) • Power BI (DAX, Single-Page Executive Reporting) • CSV / Excel
 
-📌 Project Overview
-This project analyzes Superstore retail data to uncover insights related to sales performance, profitability, discount impact, product contribution, and business risk areas.
+1. Executive Summary
 
-The workflow covers the complete analytics lifecycle:
-Raw dataset handling
-Data cleaning using SQL
-Data transformation
-KPI calculation
-Dashboard design in Power BI
-Business insight storytelling
-This is my second analytics project, built after completing a basic dashboard, with deeper focus on profitability analytics and SQL-driven data modeling.
+An end-to-end retail profitability and pricing efficiency analysis designed to uncover revenue leaks, loss-making products, and the exact discount threshold that erodes net operating margins. Across $2.27M in total revenue and 5,000+ orders (37K units sold), this single-page executive report evaluates profitability across customer segments, cities, sub-categories, and promotional discount tiers.
+
+2. Executive Dashboard Overview
+
+<img width="388" height="286" alt="image" src="https://github.com/user-attachments/assets/2ce5680f-8d20-46ba-b8e9-d91242bdc136" />
 
 
-🧠 Data Preparation & SQL Work
+3. Key Business Insights & Findings
 
-Significant effort was spent in backend preparation before visualization.
-Key SQL Tasks Performed
-Date datatype conversion (Order Date, Ship Date)
-STR_TO_DATE error handling
-Null value handling
-Profit vs Loss separation logic
-Discount aggregation analysis
-Profit margin calculation
-Product-level contribution queries
-Loss-making product identification
-Example transformations:
-Converting text → Date format
-Creating Year / Month extraction
-Aggregating profit conditionally
-Grouping & ranking products
+• Overall Financial Snapshot: Generated $2.27M in total revenue and $282.86K in net profit (~12.46% overall profit margin) across 5K orders and 37K units sold, while isolating ~2K loss-making order instances for pricing review.
+• Discount Breakpoint at 20% (Core Finding): Orders with 0% discount generate $320K+ in profit, and promotional tiers up to 20% remain profitable. Once discounts exceed 30%, every tier turns net-negative, driving cumulative operating losses across heavily discounted orders (30%–80%).
+• Product Profit vs. Loss Drivers:
+	• Top Profit Contributors: High-ticket office equipment leads net profit, topped by the Canon imageCLASS 2200 Advanced Copier ($25.2K profit) and Fellowes PB500 Binding Machine ($7.8K profit).
+	• Top Loss-Making Items: Heavily discounted printers and machines—led by the Cubify CubeX 3D Printer Double Head Print (-$9.24K loss) and Lexmark MX611dhe Monochrome Laser Printer (-$4.59K loss)—significantly erode category margins.
+• Segment, Sub-Category & Geographic Performance:
+	• Customer Segments: Compares revenue scale vs. net profitability across Consumer, Corporate, and Home Office segments, supported by annual sales and profit margin % trend tracking.
+	• Sub-Categories & Top Cities: Identifies Phones and Chairs as top revenue-generating sub-categories, with New York City, Los Angeles, and Seattle leading city-level sales volume.
 
-These steps ensured the dataset was analysis-ready before Power BI import.
-📊 Dashboard Structure & Visual Logic
+4. Data Preparation & SQL Engineering
 
-The dashboard is divided into multiple analytical views.
+Before building the single-page Power BI report, raw transactional data was audited and transformed in SQL:
+• Date & Type Standardization: Resolved string-to-date parsing inconsistencies using STR_TO_DATE on Order Date and Ship Date for accurate annual trend analysis.
+• Null Auditing & Conditional Logic: Handled missing values and separated profitable vs. loss-making transactions using CASE WHEN and HAVING conditional aggregations.
+• Product & Geographic Ranking: Wrote SQL grouping and ORDER BY queries to rank top/bottom profit contributors, discount-tier impacts, and top-performing cities.
 
-1️⃣ KPI Overview Page
-Visual Type: KPI Cards
-Metrics Displayed:
-Total Sales
-Total Profit
-Total Orders
-Total Stock
-Total Loss
-Purpose:
-Provides a high-level business snapshot for quick decision-making.
-Acts as the executive summary layer of the dashboard.
+5. Actionable Business Recommendations
 
+1. Cap Standard Promotional Discounts at 20%: Require managerial approval for discounts above 20%, as historical performance shows 30%+ tiers consistently generate net losses.
+2. Audit Pricing on High-Loss SKUs: Review supplier costs and promotional eligibility for recurring loss-making printers and machines to eliminate unit-level margin drain.
+3. Prioritize High-Margin Sub-Categories & Top Metro Markets: Focus inventory and marketing allocation on high-margin office equipment lines and top-performing metro hubs.
 
-2️⃣ Profit vs Loss Distribution
-Visual Type: Pie Chart
-Metrics:
-Profit %
-Loss %
-Purpose:
-Shows overall business sustainability.
-Answers:
-Is the company operating profitably or absorbing heavy losses?
+6. Repository Contents
 
-
-3️⃣ Profit Margin by Segment
-Visual Type: Pie Chart
-Segments:
-Consumer
-Corporate
-Home Office
-Purpose:
-Identifies which customer segment delivers better profitability efficiency — not just revenue.
-
-
-4️⃣ Impact of Discount on Profitability
-Visual Type: Column Chart
-Axes:
-X → Discount Levels
-Y → Profit / Loss
-Purpose:
-Analyzes how increasing discounts affect profit.
-Key business insight:
-Higher discounts tend to reduce profitability and may drive losses at extreme levels.
-
-5️⃣ Annual Sales & Profit Performance
-Visual Type: Clustered Column Chart
-Axes:
-X → Year
-Y → Sales & Profit
-Purpose:
-Compares revenue vs profitability growth year-by-year.
-Answers:
-Are profits scaling proportionally with sales?
-
-6️⃣ Annual Profit Margin Trend
-Visual Type: Line Chart (Updated)
-Axes:
-X → Year
-Y → Profit Margin %
-Purpose:
-Tracks profitability efficiency over time.
-Why line chart:
-Reveals trend direction
-Highlights margin fluctuations
-Shows operational improvement or decline
-This replaced the earlier tabular KPI view for better time-series storytelling.
-
-7️⃣ Top 10 Products by Profit Contribution
-
-Visual Type: Horizontal Bar Chart
-Metrics:
-Product Name
-Total Profit Contribution
-Purpose:
-Identifies high-performing products driving overall profitability.
-Supports:
-Inventory prioritization
-Marketing focus
-Product strategy decisions
-
-⚙️ Technical Challenges Faced
-
-This project involved multiple real-world struggles:
-Datatype conversion failures
-STR_TO_DATE errors
-Incorrect datetime formats
-Profit showing as NULL / 0
-Loss vs Profit aggregation confusion
-Rewriting SQL queries multiple times
-Re-running stored queries
-Dataset re-imports
-KPI recalculation issues
-These debugging cycles significantly improved problem-solving ability.
-
-🧩 Key Learning Outcomes
-
-Writing conditional aggregation SQL
-Handling profit/loss in same column
-Discount impact modeling
-Profit margin computation
-Data cleaning before visualization
-Choosing correct chart types
-KPI dashboard structuring
-Time-series trend analysis
-
-📁 Repository Contents
-
-SQL Query Files, 
-Cleaned CSV Datasets,
-Power BI (.pbix) Dashboard File,
-README Documentation.
-
-
-🚀 Project Positioning
-
-This project demonstrates intermediate-level analytics capability because it includes:
-Backend SQL transformation
-Business KPI modeling
-Multi-page dashboard design
-Profitability analytics
-Decision-oriented visual storytelling
-It moves beyond basic sales charts into margin, discount, and contribution analysis.
+• SQL_Files/ — Data cleaning, date conversion, discount-tier aggregation, and product/city ranking SQL scripts.
+• PowerBi_Dashboard/ — Single-page Power BI report (.pbix) and exported executive dashboard visual.
