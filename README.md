@@ -8,7 +8,8 @@ An end-to-end retail profitability and pricing efficiency analysis designed to u
 
 2. Executive Dashboard Overview
 
-<img width="388" height="286" alt="image" src="https://github.com/user-attachments/assets/2ce5680f-8d20-46ba-b8e9-d91242bdc136" />
+<img width="603" height="453" alt="image" src="https://github.com/user-attachments/assets/610f50d7-230f-445c-bd85-8129ac446bce" />
+
 
 
 3. Key Business Insights & Findings
